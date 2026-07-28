@@ -54,6 +54,10 @@ io.on("connection", (socket) => {
   // You can add more event handlers here
 });
 
+// app.get("/", (req, res) => {
+//   res.send("Docker is working!");
+// });
+
 let port = 3000;
 server.listen(port, () => {
   console.log("server started on port " + port);
