@@ -1,21 +1,58 @@
 name: Node CI
 
 on:
+
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+
+    branches:
+
+      - main
 
 jobs:
+
   build:
+
     runs-on: ubuntu-latest
+
+    env:
+
+      NODE_ENV: production
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node.js
+
+      - name: Checkout
+
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+
         uses: actions/setup-node@v4
+
         with:
-          node-version: "22"
-      - run: npm install
-      - run: npm run build
+
+          node-version: 22
+
+      - name: Install Packages
+
+        run: npm ci
+
+    #   - name: Run Tests
+
+    #     run: npm test
+
+      - name: Build
+
+        run: npm run build
+
       - run: docker build -t node-app .
-    #   - run: npm test
+      - name: Show Information
+
+        run: |
+
+          echo "Repository: ${{ github.repository }}"
+
+          echo "Branch: ${{ github.ref_name }}"
+
+          echo "Commit: ${{ github.sha }}"
+
+          echo "Triggered By: ${{ github.actor }}"

@@ -1,0 +1,27 @@
+name : ci
+
+on:
+    push:
+        branches:
+            - main
+jobs :   
+    builds:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+            - name: Install Packages
+              run: npm ci
+            - name: Build
+              run: npm run build
+            - run: docker build -t node-app .
+            - name: Show Information
+              run: |
+                echo "Repository: ${{ github.repository }}"
+                echo "Branch: ${{ github.ref_name }}"
+                echo "Commit: ${{ github.sha }}"
+                echo "Triggered By: ${{ github.actor }}"
